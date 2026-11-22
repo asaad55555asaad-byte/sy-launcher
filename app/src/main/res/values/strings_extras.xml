@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Extras: prayer times, adhan, weather, screen saver. Other languages fall back to English. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="close">Close</string>
+    <string name="search">Search</string>
+    <string name="searching">Searching…</string>
+    <string name="no_results">No results</string>
+    <string name="seconds_short">%1$d sec</string>
+
+    <string name="group_extras">Extras</string>
+    <string name="item_prayer">Prayer times &amp; Adhan</string>
+    <string name="item_prayer_sub">Times, adhan sound, stop button</string>
+    <string name="item_weather">Weather</string>
+    <string name="item_weather_sub">Current weather and forecast</string>
+    <string name="item_saver">Screen saver</string>
+    <string name="item_saver_sub">Idle delay and clock design</string>
+
+    <string name="location_dialog_title">Search for your city</string>
+    <string name="location_label">Location</string>
+    <string name="location_not_set">Not set — tap to choose a city</string>
+
+    <string name="prayer_fajr">Fajr</string>
+    <string name="prayer_sunrise">Sunrise</string>
+    <string name="prayer_dhuhr">Dhuhr</string>
+    <string name="prayer_asr">Asr</string>
+    <string name="prayer_maghrib">Maghrib</string>
+    <string name="prayer_isha">Isha</string>
+    <string name="method_umm_al_qura">Umm al-Qura (Makkah)</string>
+    <string name="method_mwl">Muslim World League</string>
+    <string name="method_egypt">Egyptian General Authority</string>
+    <string name="method_karachi">Karachi</string>
+    <string name="method_isna">ISNA (North America)</string>
+    <string name="method_gulf">Gulf region</string>
+
+    <string name="prayer_times_title">Prayer times</string>
+    <string name="prayer_no_location">Choose a location in Settings first.</string>
+    <string name="prayer_remaining">%1$s in %2$d h %3$d min</string>
+    <string name="prayer_enable">Show prayer times</string>
+    <string name="prayer_method">Calculation method</string>
+    <string name="asr_hanafi">Hanafi Asr</string>
+    <string name="asr_hanafi_sub">Asr when shadow is twice the object</string>
+    <string name="prayer_show_chip">Show next prayer in status bar</string>
+
+    <string name="adhan_section">Adhan</string>
+    <string name="adhan_enable">Play adhan at prayer time</string>
+    <string name="adhan_enable_sub">Works even while another app is open</string>
+    <string name="adhan_sound">Adhan sound</string>
+    <string name="adhan_sound_default">Default adhan — tap to choose an audio file</string>
+    <string name="adhan_sound_reset">Use default adhan</string>
+    <string name="adhan_test">Test adhan now</string>
+    <string name="adhan_channel">Adhan</string>
+    <string name="adhan_notif_title">It is time for %1$s prayer</string>
+    <string name="adhan_notif_text">Adhan is playing</string>
+    <string name="adhan_stop">Stop adhan</string>
+
+    <string name="weather_enable">Show weather</string>
+    <string name="weather_enable_sub">Needs internet (Open-Meteo)</string>
+    <string name="weather_show_chip">Show weather in status bar</string>
+    <string name="temp_fahrenheit">Use Fahrenheit</string>
+    <string name="weather_loading">Loading weather…</string>
+    <string name="weather_details">Feels like %1$s · Humidity %2$d%% · Wind %3$d km/h</string>
+    <string name="w_clear">Clear</string>
+    <string name="w_partly">Partly cloudy</string>
+    <string name="w_cloudy">Cloudy</string>
+    <string name="w_fog">Fog</string>
+    <string name="w_drizzle">Drizzle</string>
+    <string name="w_rain">Rain</string>
+    <string name="w_snow">Snow</string>
+    <string name="w_showers">Showers</string>
+    <string name="w_thunder">Thunderstorm</string>
+
+    <string name="saver_enable">Enable screen saver</string>
+    <string name="saver_delay">Start after</string>
+    <string name="saver_clock_style">Clock design</string>
+    <string name="saver_show_date">Show date</string>
+    <string name="saver_show_info">Show weather and next prayer</string>
+    <string name="saver_show_info_sub">A small line at the bottom of the screen saver</string>
+    <!-- Mawaqit (mosque timetable) -->
+    <string name="mawaqit_item">Mosque timetable (mawaqit.net)</string>
+    <string name="mawaqit_not_set">Not set — tap to search for your mosque</string>
+    <string name="mawaqit_use">Use mosque timetable</string>
+    <string name="mawaqit_use_sub">Prayer times and adhan follow your mosque instead of the calculation</string>
+    <string name="mawaqit_dialog_title">Search for your mosque on MAWAQIT</string>
+    <string name="mawaqit_paste_hint">If search does not work, paste your mosque page link from mawaqit.net:</string>
+    <string name="mawaqit_use_link">Use this link</string>
+    <string name="mawaqit_failed">Could not load this mosque. Check the internet connection or the link.</string>
+    <string name="mawaqit_search_empty">No mosque found — try another name or paste the link</string>
+</resources>

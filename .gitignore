@@ -1,0 +1,33 @@
+# Build
+*.iml
+.gradle/
+.kotlin/
+build/
+app/build/
+/local.properties
+/captures
+.externalNativeBuild
+.cxx
+
+# IDE
+.idea/
+*.hprof
+.claude/
+
+# OS
+.DS_Store
+
+# Keystores / secrets
+*.jks
+*.keystore
+!debug.keystore
+!keystore/sy-launcher.jks
+
+# Misc
+/tmp/
+
+# Session transcripts / exports
+pi-session-*.html
+*.session.html
+.env
+.dsx/

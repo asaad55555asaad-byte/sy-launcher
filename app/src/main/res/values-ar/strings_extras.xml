@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="close">إغلاق</string>
+    <string name="search">بحث</string>
+    <string name="searching">جارٍ البحث…</string>
+    <string name="no_results">لا توجد نتائج</string>
+    <string name="seconds_short">%1$d ثانية</string>
+
+    <string name="group_extras">إضافات</string>
+    <string name="item_prayer">مواقيت الصلاة والأذان</string>
+    <string name="item_prayer_sub">الأوقات، صوت الأذان، زر الإغلاق</string>
+    <string name="item_weather">الطقس</string>
+    <string name="item_weather_sub">الطقس الحالي والتوقعات</string>
+    <string name="item_saver">شاشة التوقف</string>
+    <string name="item_saver_sub">مدة الخمول وشكل الساعة</string>
+
+    <string name="location_dialog_title">ابحث عن مدينتك</string>
+    <string name="location_label">الموقع</string>
+    <string name="location_not_set">غير محدد — اضغط لاختيار مدينة</string>
+
+    <string name="prayer_fajr">الفجر</string>
+    <string name="prayer_sunrise">الشروق</string>
+    <string name="prayer_dhuhr">الظهر</string>
+    <string name="prayer_asr">العصر</string>
+    <string name="prayer_maghrib">المغرب</string>
+    <string name="prayer_isha">العشاء</string>
+    <string name="method_umm_al_qura">أم القرى (مكة المكرمة)</string>
+    <string name="method_mwl">رابطة العالم الإسلامي</string>
+    <string name="method_egypt">الهيئة المصرية العامة للمساحة</string>
+    <string name="method_karachi">كراتشي</string>
+    <string name="method_isna">أمريكا الشمالية (ISNA)</string>
+    <string name="method_gulf">منطقة الخليج</string>
+
+    <string name="prayer_times_title">مواقيت الصلاة</string>
+    <string name="prayer_no_location">اختر الموقع من الإعدادات أولاً.</string>
+    <string name="prayer_remaining">%1$s بعد %2$d س %3$d د</string>
+    <string name="prayer_enable">إظهار مواقيت الصلاة</string>
+    <string name="prayer_method">طريقة الحساب</string>
+    <string name="asr_hanafi">العصر على المذهب الحنفي</string>
+    <string name="asr_hanafi_sub">وقت العصر عند مضاعفة الظل مثلين</string>
+    <string name="prayer_show_chip">إظهار الصلاة القادمة في الشريط العلوي</string>
+
+    <string name="adhan_section">الأذان</string>
+    <string name="adhan_enable">تشغيل الأذان وقت الصلاة</string>
+    <string name="adhan_enable_sub">يعمل حتى لو كان تطبيق آخر مفتوحاً</string>
+    <string name="adhan_sound">صوت الأذان</string>
+    <string name="adhan_sound_default">الأذان الافتراضي — اضغط لاختيار ملف صوتي</string>
+    <string name="adhan_sound_reset">استخدام الأذان الافتراضي</string>
+    <string name="adhan_test">تجربة الأذان الآن</string>
+    <string name="adhan_channel">الأذان</string>
+    <string name="adhan_notif_title">حان الآن وقت أذان %1$s</string>
+    <string name="adhan_notif_text">الأذان يعمل الآن</string>
+    <string name="adhan_stop">إغلاق الأذان</string>
+
+    <string name="weather_enable">إظهار الطقس</string>
+    <string name="weather_enable_sub">يحتاج إنترنت (Open-Meteo)</string>
+    <string name="weather_show_chip">إظهار الطقس في الشريط العلوي</string>
+    <string name="temp_fahrenheit">استخدام فهرنهايت</string>
+    <string name="weather_loading">جارٍ تحميل الطقس…</string>
+    <string name="weather_details">الإحساس %1$s · الرطوبة %2$d%% · الرياح %3$d كم/س</string>
+    <string name="w_clear">صافٍ</string>
+    <string name="w_partly">غائم جزئياً</string>
+    <string name="w_cloudy">غائم</string>
+    <string name="w_fog">ضباب</string>
+    <string name="w_drizzle">رذاذ</string>
+    <string name="w_rain">مطر</string>
+    <string name="w_snow">ثلج</string>
+    <string name="w_showers">زخات مطر</string>
+    <string name="w_thunder">عاصفة رعدية</string>
+
+    <string name="saver_enable">تفعيل شاشة التوقف</string>
+    <string name="saver_delay">تبدأ بعد</string>
+    <string name="saver_clock_style">شكل الساعة</string>
+    <string name="saver_show_date">إظهار التاريخ</string>
+    <string name="saver_show_info">إظهار الطقس والصلاة القادمة</string>
+    <string name="saver_show_info_sub">سطر صغير أسفل شاشة التوقف</string>
+    <!-- Mawaqit (mosque timetable) -->
+    <string name="mawaqit_item">مواقيت المسجد (mawaqit.net)</string>
+    <string name="mawaqit_not_set">غير محدد — اضغط للبحث عن مسجدك</string>
+    <string name="mawaqit_use">استخدام مواقيت المسجد</string>
+    <string name="mawaqit_use_sub">تتبع أوقات الصلاة والأذان مواقيت مسجدك بدل الحساب التلقائي</string>
+    <string name="mawaqit_dialog_title">ابحث عن مسجدك في MAWAQIT</string>
+    <string name="mawaqit_paste_hint">إذا ما اشتغل البحث، الصق رابط صفحة المسجد من موقع mawaqit.net:</string>
+    <string name="mawaqit_use_link">استخدم هذا الرابط</string>
+    <string name="mawaqit_failed">تعذّر تحميل المسجد. تحقق من الاتصال بالإنترنت أو من الرابط.</string>
+    <string name="mawaqit_search_empty">لم يتم العثور على مسجد — جرّب اسمًا آخر أو الصق الرابط</string>
+</resources>
