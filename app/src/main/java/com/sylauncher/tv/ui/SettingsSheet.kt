@@ -883,13 +883,6 @@ private fun LauncherSettingsSubscreen(
             supportingContent = { Text(stringResource(R.string.item_load_config_sub)) },
             leadingContent = { Icon(AppIcons.Folder, contentDescription = null) },
         )
-        SettingsItem(
-            selected = false,
-            onClick = onRerunWizard,
-            headlineContent = { Text(stringResource(R.string.rerun_wizard)) },
-            supportingContent = { Text(stringResource(R.string.rerun_wizard_sub)) },
-            leadingContent = { Icon(AppIcons.Play, contentDescription = null) },
-        )
     }
 }
 
