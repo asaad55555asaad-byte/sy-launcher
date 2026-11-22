@@ -789,7 +789,15 @@ fun LauncherApp(rescanTick: Int) {
                 label = "introTop",
             )
 
-            Column(Modifier.fillMaxSize()) {
+            // While the screen saver shows the live wallpaper through itself, the
+            // launcher UI (status bar + app dock) fades out so only the wallpaper,
+            // clock and hadith remain.
+            val uiAlpha by animateFloatAsState(
+                targetValue = if (saverActive && config.saverEnabled && config.saverUseWallpaper) 0f else 1f,
+                animationSpec = tween(700),
+                label = "uiAlphaSaver",
+            )
+            Column(Modifier.fillMaxSize().graphicsLayer { alpha = uiAlpha }) {
                 // The status bar sits ABOVE the content, so Up from the top row
                 // reaches it — and its height IS the content's top inset (the top
                 // padding is a function of the bar's height, nothing hardcoded).

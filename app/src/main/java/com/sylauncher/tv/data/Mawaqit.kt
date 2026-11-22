@@ -71,7 +71,11 @@ object Mawaqit {
         c.connectTimeout = 15_000
         c.readTimeout = 20_000
         c.instanceFollowRedirects = true
-        c.setRequestProperty("User-Agent", "Mozilla/5.0 (Android) SyLauncher")
+        c.setRequestProperty(
+            "User-Agent",
+            "Mozilla/5.0 (Linux; Android 12; Android TV) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36",
+        )
+        c.setRequestProperty("Accept-Language", "en,ar;q=0.8")
         c.setRequestProperty("Accept", "application/json, text/html;q=0.9, */*;q=0.8")
         try {
             return c.inputStream.bufferedReader().use { it.readText() }
@@ -80,9 +84,17 @@ object Mawaqit {
         }
     }
 
+    private val LANGS = setOf(
+        "en", "fr", "ar", "de", "es", "nl", "tr", "it", "pt", "ru", "id", "ur", "bn", "ms", "fa", "sq", "bs",
+    )
+    private val RESERVED = LANGS + setOf(
+        "m", "mosque", "mosques", "id", "search", "login", "register", "api", "static", "assets", "images",
+        "css", "js", "about", "contact", "download", "apps", "app", "faq", "help", "privacy", "terms",
+    )
+
     suspend fun search(query: String): List<MosqueHit> = withContext(Dispatchers.IO) {
-        runCatching {
-            val q = URLEncoder.encode(query.trim(), "UTF-8")
+        val q = URLEncoder.encode(query.trim(), "UTF-8")
+        val viaApi = runCatching {
             val arr = json.parseToJsonElement(httpGet("https://mawaqit.net/api/2.0/mosque/search?word=$q"))
                 .let { if (it is JsonArray) it else (it as? JsonObject)?.get("data") as? JsonArray ?: JsonArray(emptyList()) }
             arr.mapNotNull { e ->
@@ -94,27 +106,46 @@ object Mawaqit {
                 MosqueHit(name, slug, place)
             }
         }.getOrDefault(emptyList())
+        if (viaApi.isNotEmpty()) return@withContext viaApi
+
+        // Fallback: the public HTML search page — pick the mosque links out of it.
+        runCatching {
+            val html = httpGet("https://mawaqit.net/en/search?q=$q")
+            val rx = Regex("""href="(?:https?://mawaqit\.net)?/[a-z]{2}/(?:m/)?([a-z0-9][a-z0-9\-_]{5,})/?"[^>]*>([^<]{0,120})""")
+            rx.findAll(html)
+                .mapNotNull { m ->
+                    val slug = m.groupValues[1]
+                    if (slug in RESERVED) return@mapNotNull null
+                    MosqueHit(m.groupValues[2].trim().ifEmpty { slug }, slug, "")
+                }
+                .distinctBy { it.slug }
+                .take(15)
+                .toList()
+        }.getOrDefault(emptyList())
     }
 
-    /** Accepts a slug or a full mawaqit.net URL; returns the slug. */
+    /**
+     * Accepts a slug or any mawaqit.net URL and returns the mosque slug. Handles
+     * `/en/<slug>`, `/ar/m/<slug>` (the page people copy from the browser), `/<slug>`,
+     * query strings, fragments and trailing slashes.
+     */
     fun slugOf(input: String): String? {
-        val t = input.trim()
+        val t = input.trim().trim('"', '\'', '<', '>')
         if (t.isEmpty()) return null
-        if (!t.contains("/") && !t.contains(".")) return t
-        val path = runCatching { URL(if (t.startsWith("http")) t else "https://$t").path }.getOrNull() ?: return null
-        val parts = path.split("/").filter { it.isNotEmpty() }
-        // /en/<slug>  or  /<slug>
-        val reserved = setOf("en", "fr", "ar", "de", "es", "nl", "tr", "it", "pt", "ru", "id", "ur", "bn")
-        val i = if (parts.firstOrNull() in reserved && parts.size > 1) 1 else 0
-        return parts.getOrNull(i)?.takeIf { it.isNotBlank() && it != "id" }
+        if (!t.contains("/") && !t.contains(".")) return t.lowercase()
+        val path = runCatching {
+            URL(if (t.startsWith("http")) t else "https://$t").path
+        }.getOrNull() ?: return null
+        val parts = path.split("/")
+            .map { runCatching { java.net.URLDecoder.decode(it, "UTF-8") }.getOrDefault(it) }
+            .filter { it.isNotBlank() }
+        return parts.firstOrNull { it.lowercase() !in RESERVED }?.takeIf { it.length > 1 }
     }
 
     /** Pulls the balanced `{...}` JSON that follows `confData =` out of the page HTML. */
     internal fun extractConfData(html: String): String? {
-        val key = html.indexOf("confData")
-        if (key < 0) return null
-        val start = html.indexOf('{', html.indexOf('=', key))
-        if (start < 0) return null
+        val m = Regex("""confData\s*=\s*\{""").find(html) ?: return null
+        val start = m.range.last
         var depth = 0
         var inStr = false
         var esc = false
@@ -134,28 +165,48 @@ object Mawaqit {
     }
 
     suspend fun fetchSchedule(input: String): MawaqitSchedule? = withContext(Dispatchers.IO) {
-        runCatching {
-            val slug = slugOf(input) ?: return@runCatching null
-            val html = httpGet("https://mawaqit.net/en/$slug")
-            val conf = json.parseToJsonElement(extractConfData(html) ?: return@runCatching null).jsonObject
-            val cal = (conf["calendar"] as? JsonArray)?.map { month ->
-                (month as? JsonObject)?.mapValues { (_, v) ->
-                    (v as? JsonArray)?.map { it.jsonPrimitive.contentOrNull.orEmpty() } ?: emptyList()
-                } ?: emptyMap()
-            } ?: emptyList()
-            val fixed = (conf["times"] as? JsonArray)?.map { it.jsonPrimitive.contentOrNull.orEmpty() } ?: emptyList()
-            if (cal.isEmpty() && fixed.size < 6) return@runCatching null
-            MawaqitSchedule(
-                slug = slug,
-                name = conf["name"]?.jsonPrimitive?.contentOrNull ?: slug,
-                tz = conf["timezone"]?.jsonPrimitive?.contentOrNull.orEmpty(),
-                lat = conf["latitude"]?.jsonPrimitive?.doubleOrNull ?: 0.0,
-                lon = conf["longitude"]?.jsonPrimitive?.doubleOrNull ?: 0.0,
-                year = Calendar.getInstance().get(Calendar.YEAR),
-                calendar = cal,
-                fixed = fixed,
-            )
-        }.getOrNull()
+        val slug = slugOf(input) ?: return@withContext null
+        // The timetable lives on the mosque's main page; try a few language
+        // variants in case one is slow, blocked or redirects elsewhere.
+        val candidates = listOf("en", "fr", "ar").map { "https://mawaqit.net/$it/$slug" }
+        for (url in candidates) {
+            val sch = runCatching { parseSchedule(slug, httpGet(url)) }.getOrNull()
+            if (sch != null) return@withContext sch
+        }
+        null
+    }
+
+    private fun parseSchedule(slug: String, html: String): MawaqitSchedule? {
+        val conf = json.parseToJsonElement(extractConfData(html) ?: return null).jsonObject
+        val cal = (conf["calendar"] as? JsonArray)?.map { month ->
+            val obj = month as? JsonObject
+                ?: (month as? JsonArray)?.let { arr ->
+                    // some mosques publish the month as an array indexed by day-1
+                    JsonObject(arr.mapIndexed { i, v -> (i + 1).toString() to v }.toMap())
+                }
+            obj?.mapValues { (_, v) ->
+                (v as? JsonArray)?.map { it.jsonPrimitive.contentOrNull.orEmpty() } ?: emptyList()
+            } ?: emptyMap()
+        } ?: emptyList()
+        var fixed = (conf["times"] as? JsonArray)?.map { it.jsonPrimitive.contentOrNull.orEmpty() } ?: emptyList()
+        // Fixed times come as 5 entries (fajr, dhuhr, asr, maghrib, isha); the table
+        // wants 6 with sunrise second.
+        if (fixed.size == 5) {
+            val shuruq = conf["shuruq"]?.jsonPrimitive?.contentOrNull?.takeIf { it.contains(":") } ?: fixed[0]
+            fixed = listOf(fixed[0], shuruq) + fixed.drop(1)
+        }
+        val hasCal = cal.any { it.isNotEmpty() }
+        if (!hasCal && fixed.size < 6) return null
+        return MawaqitSchedule(
+            slug = slug,
+            name = conf["name"]?.jsonPrimitive?.contentOrNull ?: slug,
+            tz = conf["timezone"]?.jsonPrimitive?.contentOrNull.orEmpty(),
+            lat = conf["latitude"]?.jsonPrimitive?.doubleOrNull ?: 0.0,
+            lon = conf["longitude"]?.jsonPrimitive?.doubleOrNull ?: 0.0,
+            year = Calendar.getInstance().get(Calendar.YEAR),
+            calendar = if (hasCal) cal else emptyList(),
+            fixed = fixed,
+        )
     }
 
     fun encode(s: MawaqitSchedule): String = json.encodeToString(s)

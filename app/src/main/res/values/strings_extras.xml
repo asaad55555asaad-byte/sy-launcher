@@ -85,4 +85,10 @@
     <string name="mawaqit_use_link">Use this link</string>
     <string name="mawaqit_failed">Could not load this mosque. Check the internet connection or the link.</string>
     <string name="mawaqit_search_empty">No mosque found — try another name or paste the link</string>
+    <string name="saver_use_wallpaper">Use launcher wallpaper</string>
+    <string name="saver_use_wallpaper_sub">Show the live aerial / video wallpaper behind the screen saver</string>
+    <string name="saver_hadith_section">Hadith</string>
+    <string name="saver_hadith_show">Show hadiths</string>
+    <string name="saver_hadith_show_sub">A hadith from Bukhari and Muslim on the screen saver</string>
+    <string name="saver_hadith_interval">Change hadith every</string>
 </resources>

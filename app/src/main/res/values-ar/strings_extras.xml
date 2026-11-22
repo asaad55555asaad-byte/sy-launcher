@@ -84,4 +84,10 @@
     <string name="mawaqit_use_link">استخدم هذا الرابط</string>
     <string name="mawaqit_failed">تعذّر تحميل المسجد. تحقق من الاتصال بالإنترنت أو من الرابط.</string>
     <string name="mawaqit_search_empty">لم يتم العثور على مسجد — جرّب اسمًا آخر أو الصق الرابط</string>
+    <string name="saver_use_wallpaper">استخدام خلفية اللانشر</string>
+    <string name="saver_use_wallpaper_sub">إظهار الخلفية الجوية الحية / الفيديو خلف شاشة التوقف</string>
+    <string name="saver_hadith_section">الأحاديث</string>
+    <string name="saver_hadith_show">إظهار الأحاديث</string>
+    <string name="saver_hadith_show_sub">حديث من صحيحي البخاري ومسلم على شاشة التوقف</string>
+    <string name="saver_hadith_interval">تغيير الحديث كل</string>
 </resources>

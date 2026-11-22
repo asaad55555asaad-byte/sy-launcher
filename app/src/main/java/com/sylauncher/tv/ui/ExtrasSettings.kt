@@ -57,6 +57,7 @@ import com.sylauncher.tv.adhan.AdhanService
 import com.sylauncher.tv.data.ConfigStore
 import com.sylauncher.tv.data.FIVE_PRAYERS
 import com.sylauncher.tv.data.LauncherConfig
+import com.sylauncher.tv.data.HADITH_INTERVALS
 import com.sylauncher.tv.data.Mawaqit
 import com.sylauncher.tv.data.MawaqitSchedule
 import com.sylauncher.tv.data.MosqueHit
@@ -578,5 +579,40 @@ fun SaverSettingsScreen(config: LauncherConfig, store: ConfigStore, onBack: () -
             headlineContent = { Text(stringResource(R.string.clock_24h)) },
             trailingContent = { CheckMark(checked = config.h24) },
         )
+        // ----- wallpaper behind the saver -----
+        SettingsItem(
+            selected = false,
+            onClick = { scope.launch { store.update { it.copy(saverUseWallpaper = !it.saverUseWallpaper) } } },
+            headlineContent = { Text(stringResource(R.string.saver_use_wallpaper)) },
+            supportingContent = { Text(stringResource(R.string.saver_use_wallpaper_sub)) },
+            trailingContent = { CheckMark(checked = config.saverUseWallpaper) },
+        )
+        // ----- hadith section: turn the hadiths on/off + rotation speed -----
+        Text(
+            stringResource(R.string.saver_hadith_section),
+            style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(top = 12.dp, bottom = 4.dp),
+        )
+        SettingsItem(
+            selected = false,
+            onClick = { scope.launch { store.update { it.copy(saverShowHadith = !it.saverShowHadith) } } },
+            headlineContent = { Text(stringResource(R.string.saver_hadith_show)) },
+            supportingContent = { Text(stringResource(R.string.saver_hadith_show_sub)) },
+            trailingContent = { CheckMark(checked = config.saverShowHadith) },
+        )
+        if (config.saverShowHadith) {
+            val hIdx = config.hadithInterval.coerceIn(0, HADITH_INTERVALS.size - 1)
+            SelectorRow(
+                label = stringResource(R.string.saver_hadith_interval),
+                value = stringResource(R.string.seconds_short, HADITH_INTERVALS[hIdx]).let {
+                    val sec = HADITH_INTERVALS[hIdx]
+                    if (sec < 60) it else stringResource(R.string.minutes_short, sec / 60)
+                },
+                steps = HADITH_INTERVALS.size,
+                current = hIdx,
+                onSelect = { v -> scope.launch { store.update { it.copy(hadithInterval = v) } } },
+            )
+        }
     }
 }

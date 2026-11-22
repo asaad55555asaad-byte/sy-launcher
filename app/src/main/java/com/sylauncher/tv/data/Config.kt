@@ -113,6 +113,12 @@ data class LauncherConfig(
     val saverShowDate: Boolean = true,
     /** show weather + next prayer line on the screen saver */
     val saverShowInfo: Boolean = true,
+    /** show a random hadith on the screen saver, rotating */
+    val saverShowHadith: Boolean = true,
+    /** index into HADITH_INTERVALS */
+    val hadithInterval: Int = 2, // 45 s
+    /** use the launcher wallpaper (incl. live aerial / video) behind the screen saver */
+    val saverUseWallpaper: Boolean = true,
 )
 
 /** Screen-saver idle delays in seconds. */

@@ -58,7 +58,8 @@ import java.net.NetworkInterface
 @Composable
 fun SetupWizard(onDone: () -> Unit, onVpnChosen: (String?) -> Unit) {
     val context = LocalContext.current
-    var step by remember { mutableIntStateOf(0) }
+    // The welcome/privacy screen was removed: the wizard now opens directly on the home-app step.
+    var step by remember { mutableIntStateOf(1) }
     var gtvPage by remember { mutableIntStateOf(0) } // carousel page on the Google-TV step
     var defaultHome by remember { mutableStateOf(defaultHomePackage(context)) }
     val isDefault = defaultHome == context.packageName
@@ -120,18 +121,11 @@ fun SetupWizard(onDone: () -> Unit, onVpnChosen: (String?) -> Unit) {
                 )
             }
             when (step) {
-                0 -> {
-                    Title(stringResource(R.string.wizard_welcome_title))
-                    Body(stringResource(R.string.wizard_welcome_body))
-                    Body(stringResource(R.string.wizard_privacy_body))
-                    NavRow(nextLabel = stringResource(R.string.next)) { step = 1 }
-                }
                 1 -> {
                     Title(stringResource(R.string.wizard_home_title))
                     if (isDefault) {
                         Body(stringResource(R.string.wizard_already_default))
                         NavRow(
-                            backAction = { step = 0 },
                             nextLabel = stringResource(R.string.next),
                         ) { step = 2 }
                     } else if (isGoogleTv) {
@@ -168,7 +162,7 @@ fun SetupWizard(onDone: () -> Unit, onVpnChosen: (String?) -> Unit) {
                         PagerRow(
                             page = gtvPage,
                             count = 3,
-                            onPrev = { if (gtvPage > 0) gtvPage-- else step = 0 },
+                            onPrev = if (gtvPage > 0) ({ gtvPage-- }) else null,
                             onNext = { if (gtvPage < 2) gtvPage++ else step = 2 },
                         )
                     } else {
@@ -183,7 +177,6 @@ fun SetupWizard(onDone: () -> Unit, onVpnChosen: (String?) -> Unit) {
                         }
                         Body(stringResource(R.string.wizard_no_dialog_hint))
                         NavRow(
-                            backAction = { step = 0 },
                             nextLabel = stringResource(R.string.wizard_skip),
                         ) { step = 2 }
                     }
@@ -283,7 +276,7 @@ private fun NavRow(
 
 /** Carousel controls: Prev / "n / N" / Next. On the ends they step out. */
 @Composable
-private fun PagerRow(page: Int, count: Int, onPrev: () -> Unit, onNext: () -> Unit) {
+private fun PagerRow(page: Int, count: Int, onPrev: (() -> Unit)?, onNext: () -> Unit) {
     val nextFocus = remember { FocusRequester() }
     LaunchedEffect(page) {
         delay(80)
@@ -294,8 +287,8 @@ private fun PagerRow(page: Int, count: Int, onPrev: () -> Unit, onNext: () -> Un
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Button(onClick = onPrev) {
-            Text(if (page > 0) "◄" else stringResource(R.string.back))
+        if (onPrev != null) {
+            Button(onClick = onPrev) { Text("◄") }
         }
         Text(
             "${page + 1} / $count",
