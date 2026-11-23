@@ -8,6 +8,11 @@ on:
 permissions:
   contents: write
 
+# a second run waits for the first one instead of cancelling it
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -39,9 +44,46 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v4
+
       - name: Build APK
         run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+
+      # Obfuscated copy (class and method names scrambled), same signing key. Optional: a failure
+      # here never stops the normal build.
+      - name: Build obfuscated release (test copy)
+        continue-on-error: true
+        run: ./gradlew assembleRelease --no-daemon
+
       - uses: actions/upload-artifact@v4
         with:
           name: Sy-Launcher-apk
           path: app/build/outputs/apk/debug/*.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sy-Launcher-apk-obfuscated-test
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: ignore
+
+      # Publish ONLY the APK to the public releases repository. The source stays in this private repository.
+      # Needs the secret RELEASES_TOKEN (Contents: read and write on the releases repository).
+      # To publish the obfuscated copy instead, point APK_PATH to app/build/outputs/apk/release/app-release.apk
+      - name: Publish APK to the public releases repo
+        env:
+          RELEASES_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          PUBLIC_REPO: asaad55555asaad-byte/sy-launcher-releases
+          APK_PATH: app/build/outputs/apk/debug/app-debug.apk
+        run: |
+          VER=$(grep -m1 'versionName' app/build.gradle.kts | sed 's/.*"\(.*\)".*/\1/')
+          cp "$APK_PATH" "SyLauncher-v${VER}.apk"
+          if [ -n "$RELEASES_TOKEN" ]; then
+            export GH_TOKEN="$RELEASES_TOKEN"
+            REPO="$PUBLIC_REPO"
+          else
+            echo "RELEASES_TOKEN is not set: publishing to this repository instead"
+            export GH_TOKEN="${{ github.token }}"
+            REPO="${{ github.repository }}"
+          fi
+          gh release delete "v${VER}" --repo "$REPO" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "v${VER}" "SyLauncher-v${VER}.apk" --repo "$REPO" --title "Sy Launcher v${VER}" \
+            --notes "Sy Launcher ${VER}"
