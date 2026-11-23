@@ -87,7 +87,7 @@ import kotlinx.serialization.json.Json
 
 private val format = Json { ignoreUnknownKeys = true; prettyPrint = true; encodeDefaults = true }
 
-private enum class SettingsScreen { Main, Wallpaper, Display, StatusBar, Apps, Categories, Launcher, About, Prayer, Weather, Saver }
+private enum class SettingsScreen { Main, Wallpaper, Display, StatusBar, Apps, Categories, Launcher, About, Prayer, Weather, Saver, Updates }
 
 /**
  * Settings panel built entirely from focusable rows and buttons — every
@@ -213,6 +213,8 @@ fun SettingsSheet(
                         onPrayer = { screen = SettingsScreen.Prayer },
                         onWeather = { screen = SettingsScreen.Weather },
                         onSaver = { screen = SettingsScreen.Saver },
+                        onUpdates = { screen = SettingsScreen.Updates },
+                        updateAvailable = rememberUpdateAvailable(config),
                     )
                     SettingsScreen.Wallpaper -> WallpaperScreen(
                         config = config,
@@ -302,6 +304,11 @@ fun SettingsSheet(
                         store = store,
                         onBack = { screen = SettingsScreen.Main },
                     )
+                    SettingsScreen.Updates -> UpdateSettingsScreen(
+                        config = config,
+                        store = store,
+                        onBack = { screen = SettingsScreen.Main },
+                    )
                     SettingsScreen.Saver -> SaverSettingsScreen(
                         config = config,
                         store = store,
@@ -336,6 +343,8 @@ private fun MainScreen(
     onPrayer: () -> Unit,
     onWeather: () -> Unit,
     onSaver: () -> Unit,
+    onUpdates: () -> Unit,
+    updateAvailable: Boolean,
 ) {
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
@@ -404,6 +413,13 @@ private fun MainScreen(
             headlineContent = { Text(stringResource(R.string.item_saver)) },
             supportingContent = { Text(stringResource(R.string.item_saver_sub)) },
             leadingContent = { Text("🕘") },
+        )
+
+        SettingsItem(
+            selected = false, onClick = onUpdates,
+            headlineContent = { Text(stringResource(R.string.item_updates)) },
+            supportingContent = { Text(stringResource(R.string.item_updates_sub)) },
+            leadingContent = { Text(if (updateAvailable) "🔴" else "⬇️") },
         )
 
         // ---- System ----

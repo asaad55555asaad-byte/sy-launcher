@@ -34,6 +34,7 @@ fun StatusBar(
     onVpnClick: () -> Unit,
     onNetworkClick: () -> Unit,
     onSettingsClick: () -> Unit,
+    updateDot: Boolean = false,
     prayerText: String? = null,
     weatherText: String? = null,
     onPrayerClick: () -> Unit = {},
@@ -81,12 +82,25 @@ fun StatusBar(
             contentDescription = stringResource(R.string.cd_network),
             onClick = onNetworkClick,
         )
-        StatusIcon(
-            icon = AppIcons.Gear,
-            active = true,
-            contentDescription = stringResource(R.string.cd_settings),
-            onClick = onSettingsClick,
-        )
+        Box {
+            StatusIcon(
+                icon = AppIcons.Gear,
+                active = true,
+                contentDescription = stringResource(R.string.cd_settings),
+                onClick = onSettingsClick,
+            )
+            // "New version available" dot
+            if (updateDot) {
+                Box(
+                    Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(top = 2.dp, end = 2.dp)
+                        .size(11.dp)
+                        .clip(CircleShape)
+                        .background(Color(0xFFFF5252))
+                )
+            }
+        }
         if (date.isNotEmpty()) {
             Text(
                 text = date,

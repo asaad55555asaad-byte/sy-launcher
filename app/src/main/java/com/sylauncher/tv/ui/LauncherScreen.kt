@@ -595,6 +595,17 @@ fun LauncherApp(rescanTick: Int) {
         withContext(Dispatchers.IO) { AdhanScheduler.schedule(context.applicationContext, config) }
     }
 
+    // Weekly "is there a new version?" check (only when the user said yes).
+    LaunchedEffect(config.updateMode, config.updateLastCheck, net.connected) {
+        if (net.connected && com.sylauncher.tv.data.Updates.due(config, System.currentTimeMillis())) {
+            // Even a failed attempt is not retried until the next launch / network change.
+            if (!com.sylauncher.tv.data.Updates.checkAndStore(store)) {
+                store.update { it.copy(updateLastCheck = System.currentTimeMillis() - com.sylauncher.tv.data.Updates.WEEK_MS + 6 * 60 * 60 * 1000L) }
+            }
+        }
+    }
+    val updateAvailable = rememberUpdateAvailable(config)
+
     // Refresh the mosque timetable from mawaqit.net when it is stale (new year / older than 14 days).
     LaunchedEffect(config.mawaqitEnabled, config.mawaqitSlug, net.connected) {
         if (net.connected && com.sylauncher.tv.data.Mawaqit.needsRefresh(config, System.currentTimeMillis())) {
@@ -637,7 +648,7 @@ fun LauncherApp(rescanTick: Int) {
     }
     val saverBlocked by androidx.compose.runtime.rememberUpdatedState(
         showSettings || menuFor != null || movePkg != null ||
-            showPrayer || showWeather || ringing != null
+            showPrayer || showWeather || ringing != null || config.updateMode == 0
     )
     LaunchedEffect(ringing) { if (ringing != null) ScreenSaverState.wake() }
     LaunchedEffect(config.saverEnabled, config.saverDelay, resumed) {
@@ -813,6 +824,7 @@ fun LauncherApp(rescanTick: Int) {
                         },
                         onNetworkClick = { Actions.openNetworkSettings(context) },
                         onSettingsClick = { showSettings = true },
+                        updateDot = updateAvailable,
                         prayerText = if (config.showPrayerChip) prayerStr else null,
                         weatherText = if (config.showWeatherChip) weatherStr else null,
                         onPrayerClick = { showPrayer = true },
@@ -994,6 +1006,13 @@ fun LauncherApp(rescanTick: Int) {
                         scope.launch { store.update { it.copy(setupDone = false) } }
                     },
                 )
+            }
+
+            // First time only: ask whether to be told about new versions.
+            if (config.updateMode == 0 && !showSettings) {
+                UpdatePromptDialog { choice ->
+                    scope.launch { store.update { it.copy(updateMode = choice) } }
+                }
             }
 
             if (showPrayer) {

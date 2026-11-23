@@ -90,4 +90,19 @@
     <string name="saver_hadith_show">إظهار الأحاديث</string>
     <string name="saver_hadith_show_sub">حديث من صحيحي البخاري ومسلم على شاشة التوقف</string>
     <string name="saver_hadith_interval">تغيير الحديث كل</string>
+    <string name="item_updates">التحديثات</string>
+    <string name="item_updates_sub">الإصدارات الجديدة من اللانشر</string>
+    <string name="update_prompt_title">هل نخبرك عند صدور إصدار جديد؟</string>
+    <string name="update_prompt_text">يتحقق اللانشر مرة كل أسبوع ويضع نقطة على أيقونة الإعدادات. لا يثبّت أي شيء أبداً دون أن يسألك.</string>
+    <string name="update_prompt_yes">نعم، أخبرني (يتحقق مرة كل أسبوع)</string>
+    <string name="update_prompt_no">لا، سأتحقق بنفسي (الإعدادات ← التحديثات، في أي وقت)</string>
+    <string name="update_notify">إخباري بالإصدارات الجديدة</string>
+    <string name="update_notify_sub">يتحقق مرة كل أسبوع ويضع نقطة على أيقونة الإعدادات</string>
+    <string name="update_check_now">تحقق الآن</string>
+    <string name="update_checking">جارٍ التحقق…</string>
+    <string name="update_failed">تعذّر التحقق. تأكد من اتصال الإنترنت.</string>
+    <string name="update_available">يتوفر إصدار جديد: %1$s</string>
+    <string name="update_latest">لديك أحدث إصدار (%1$s)</string>
+    <string name="update_installed">الإصدار المثبّت: %1$s</string>
+    <string name="update_open">فتح صفحة التحميل</string>
 </resources>
