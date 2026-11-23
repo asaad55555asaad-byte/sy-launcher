@@ -13,6 +13,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -72,7 +73,7 @@ fun UpdatePromptDialog(onChoose: (Int) -> Unit) {
     }
 }
 
-/** Settings → Updates: weekly notifications on/off, check now, open the download page. */
+/** Settings → Updates: daily notifications on/off, check now, install the update (or open the download page). */
 @Composable
 fun UpdateSettingsScreen(config: LauncherConfig, store: ConfigStore, onBack: () -> Unit) {
     val context = LocalContext.current
@@ -81,6 +82,9 @@ fun UpdateSettingsScreen(config: LauncherConfig, store: ConfigStore, onBack: () 
     val newer = config.updateTag.isNotEmpty() && Updates.isNewer(config.updateTag, installed)
     // 0 idle, 1 checking, 2 up to date, 3 failed
     var state by remember { mutableIntStateOf(0) }
+    // download progress: -1 idle, 0..100 downloading
+    var progress by remember { mutableIntStateOf(-1) }
+    var downloadError by remember { mutableStateOf("") }
 
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
@@ -129,6 +133,37 @@ fun UpdateSettingsScreen(config: LauncherConfig, store: ConfigStore, onBack: () 
             },
         )
         if (newer) {
+            if (config.updateApk.isNotEmpty()) {
+                SettingsItem(
+                    selected = false,
+                    onClick = {
+                        if (!Updates.canInstall(context)) {
+                            // first time: Android asks the user to allow this launcher to install apps
+                            Actions.toast(context, context.getString(R.string.update_allow))
+                            Updates.openInstallPermission(context)
+                        } else if (progress < 0) {
+                            downloadError = ""
+                            progress = 0
+                            scope.launch {
+                                runCatching { Updates.downloadApk(context, config.updateApk) { progress = it } }
+                                    .onSuccess { apk -> runCatching { Updates.install(context, apk) } }
+                                    .onFailure { downloadError = it.message.orEmpty().ifEmpty { "error" } }
+                                progress = -1
+                            }
+                        }
+                    },
+                    headlineContent = { Text(stringResource(R.string.update_install)) },
+                    supportingContent = {
+                        Text(
+                            when {
+                                progress >= 0 -> stringResource(R.string.update_downloading, progress)
+                                downloadError.isNotEmpty() -> stringResource(R.string.update_download_failed, downloadError)
+                                else -> config.updateTag
+                            }
+                        )
+                    },
+                )
+            }
             SettingsItem(
                 selected = false,
                 onClick = {

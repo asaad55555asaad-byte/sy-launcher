@@ -93,11 +93,11 @@
     <string name="item_updates">التحديثات</string>
     <string name="item_updates_sub">الإصدارات الجديدة من اللانشر</string>
     <string name="update_prompt_title">هل نخبرك عند صدور إصدار جديد؟</string>
-    <string name="update_prompt_text">يتحقق اللانشر مرة كل أسبوع ويضع نقطة على أيقونة الإعدادات. لا يثبّت أي شيء أبداً دون أن يسألك.</string>
-    <string name="update_prompt_yes">نعم، أخبرني (يتحقق مرة كل أسبوع)</string>
+    <string name="update_prompt_text">يتحقق اللانشر مرة كل يوم ويضع نقطة على أيقونة الإعدادات. لا يثبّت أي شيء أبداً دون أن يسألك.</string>
+    <string name="update_prompt_yes">نعم، أخبرني (يتحقق مرة كل يوم)</string>
     <string name="update_prompt_no">لا، سأتحقق بنفسي (الإعدادات ← التحديثات، في أي وقت)</string>
     <string name="update_notify">إخباري بالإصدارات الجديدة</string>
-    <string name="update_notify_sub">يتحقق مرة كل أسبوع ويضع نقطة على أيقونة الإعدادات</string>
+    <string name="update_notify_sub">يتحقق مرة كل يوم ويضع نقطة على أيقونة الإعدادات</string>
     <string name="update_check_now">تحقق الآن</string>
     <string name="update_checking">جارٍ التحقق…</string>
     <string name="update_failed">تعذّر التحقق. تأكد من اتصال الإنترنت.</string>
@@ -105,4 +105,8 @@
     <string name="update_latest">لديك أحدث إصدار (%1$s)</string>
     <string name="update_installed">الإصدار المثبّت: %1$s</string>
     <string name="update_open">فتح صفحة التحميل</string>
+    <string name="update_install">تثبيت التحديث</string>
+    <string name="update_downloading">جارٍ التنزيل… %1$d%%</string>
+    <string name="update_allow">اسمح لهذا اللانشر بتثبيت التطبيقات ثم اضغط «تثبيت التحديث» مرة أخرى</string>
+    <string name="update_download_failed">فشل التنزيل: %1$s</string>
 </resources>

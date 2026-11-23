@@ -595,13 +595,19 @@ fun LauncherApp(rescanTick: Int) {
         withContext(Dispatchers.IO) { AdhanScheduler.schedule(context.applicationContext, config) }
     }
 
-    // Weekly "is there a new version?" check (only when the user said yes).
-    LaunchedEffect(config.updateMode, config.updateLastCheck, net.connected) {
-        if (net.connected && com.sylauncher.tv.data.Updates.due(config, System.currentTimeMillis())) {
-            // Even a failed attempt is not retried until the next launch / network change.
-            if (!com.sylauncher.tv.data.Updates.checkAndStore(store)) {
-                store.update { it.copy(updateLastCheck = System.currentTimeMillis() - com.sylauncher.tv.data.Updates.WEEK_MS + 6 * 60 * 60 * 1000L) }
+    // Daily "is there a new version?" check (only when the user said yes). The launcher can stay open for
+    // days, so the check is looked at again every hour; a failed attempt is retried after one hour.
+    val configNow by androidx.compose.runtime.rememberUpdatedState(config)
+    LaunchedEffect(config.updateMode, net.connected) {
+        if (!net.connected || config.updateMode != com.sylauncher.tv.data.Updates.MODE_NOTIFY) return@LaunchedEffect
+        while (true) {
+            val now = System.currentTimeMillis()
+            if (com.sylauncher.tv.data.Updates.due(configNow, now)) {
+                if (!com.sylauncher.tv.data.Updates.checkAndStore(store)) {
+                    store.update { it.copy(updateLastCheck = now - com.sylauncher.tv.data.Updates.CHECK_MS + 60 * 60 * 1000L) }
+                }
             }
+            kotlinx.coroutines.delay(60 * 60 * 1000L)
         }
     }
     val updateAvailable = rememberUpdateAvailable(config)

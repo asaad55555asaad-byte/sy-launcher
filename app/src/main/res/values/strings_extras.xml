@@ -94,11 +94,11 @@
     <string name="item_updates">Updates</string>
     <string name="item_updates_sub">New versions of this launcher</string>
     <string name="update_prompt_title">Tell you when a new version is out?</string>
-    <string name="update_prompt_text">The launcher checks once a week and puts a dot on the settings icon. It never installs anything without asking.</string>
-    <string name="update_prompt_yes">Yes, tell me (checks once a week)</string>
+    <string name="update_prompt_text">The launcher checks once a day and puts a dot on the settings icon. It never installs anything without asking.</string>
+    <string name="update_prompt_yes">Yes, tell me (checks once a day)</string>
     <string name="update_prompt_no">No, I\'ll check myself (Settings → Updates, any time)</string>
     <string name="update_notify">Notify me of new versions</string>
-    <string name="update_notify_sub">Checks once a week and shows a dot on the settings icon</string>
+    <string name="update_notify_sub">Checks once a day and shows a dot on the settings icon</string>
     <string name="update_check_now">Check now</string>
     <string name="update_checking">Checking…</string>
     <string name="update_failed">Couldn\'t check. Check your internet connection.</string>
@@ -106,4 +106,8 @@
     <string name="update_latest">You have the latest version (%1$s)</string>
     <string name="update_installed">Installed version: %1$s</string>
     <string name="update_open">Open download page</string>
+    <string name="update_install">Install the update</string>
+    <string name="update_downloading">Downloading… %1$d%%</string>
+    <string name="update_allow">Allow this launcher to install apps, then press Install again</string>
+    <string name="update_download_failed">Download failed: %1$s</string>
 </resources>

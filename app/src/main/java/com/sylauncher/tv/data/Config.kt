@@ -119,12 +119,14 @@ data class LauncherConfig(
     val hadithInterval: Int = 2, // 45 s
     /** use the launcher wallpaper (incl. live aerial / video) behind the screen saver */
     val saverUseWallpaper: Boolean = true,
-    /** update notifications: 0 = not asked yet, 1 = weekly check, 2 = manual only (see Updates) */
+    /** update notifications: 0 = not asked yet, 1 = daily check, 2 = manual only (see Updates) */
     val updateMode: Int = 0,
     val updateLastCheck: Long = 0L,
     val updateTag: String = "",
     val updateUrl: String = "",
     val updateNotes: String = "",
+    /** download address of the APK attached to the announced release */
+    val updateApk: String = "",
 )
 
 /** Screen-saver idle delays in seconds. */
