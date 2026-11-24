@@ -94,6 +94,10 @@ fun AppCard(
                 }
                 true // swallow the repeats themselves
             }
+            .touchClick(
+                onLongClick = { fireLongPress() },
+                onClick = { if (SystemClock.uptimeMillis() - longPressAt > 1_000L) onLaunch() },
+            )
             .width(cardWidth),
         shape = ClickableSurfaceDefaults.shape(cardShape),
         colors = ClickableSurfaceDefaults.colors(

@@ -136,8 +136,8 @@ fun LocationDialog(lang: String, onPick: (Place) -> Unit, onDismiss: () -> Unit)
                     )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Button(onClick = { doSearch() }) { Text(stringResource(R.string.search)) }
-                    Button(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+                    TButton(onClick = { doSearch() }) { Text(stringResource(R.string.search)) }
+                    TButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
                 }
                 if (busy) Text(stringResource(R.string.searching), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 else if (searched && results.isEmpty()) {
@@ -226,8 +226,8 @@ fun MosqueDialog(onPicked: (MawaqitSchedule) -> Unit, onDismiss: () -> Unit) {
                 val f = initialFocus()
                 Field(query, { query = it }, ImeAction.Search, { doSearch() }, Modifier.focusRequester(f))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Button(onClick = { doSearch() }) { Text(stringResource(R.string.search)) }
-                    Button(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+                    TButton(onClick = { doSearch() }) { Text(stringResource(R.string.search)) }
+                    TButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
                 }
                 Text(
                     stringResource(R.string.mawaqit_paste_hint),
@@ -235,7 +235,7 @@ fun MosqueDialog(onPicked: (MawaqitSchedule) -> Unit, onDismiss: () -> Unit) {
                     fontSize = 13.sp,
                 )
                 Field(link, { link = it }, ImeAction.Go, { if (link.isNotBlank()) load(link) })
-                Button(onClick = { if (link.isNotBlank()) load(link) }) {
+                TButton(onClick = { if (link.isNotBlank()) load(link) }) {
                     Text(stringResource(R.string.mawaqit_use_link))
                 }
                 if (busy) Text(stringResource(R.string.searching), color = MaterialTheme.colorScheme.onSurfaceVariant)

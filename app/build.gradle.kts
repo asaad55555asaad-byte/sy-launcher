@@ -15,7 +15,7 @@ android {
         targetSdk = 34
         // CI sets GITHUB_RUN_NUMBER so every build can update over the previous one
         versionCode = 100 + (System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0)
-        versionName = "1.0.6"
+        versionName = "1.0.7"
     }
 
     // Release signing key, supplied by CI via environment variables (from GitHub

@@ -687,6 +687,8 @@ fun LauncherApp(rescanTick: Int) {
         Box(
             Modifier
                 .fillMaxSize()
+                // Touch: long-press on empty background = Settings (a phone has no MENU key).
+                .touchClick(onLongClick = { showSettings = true }, onClick = {})
                 .onPreviewKeyEvent { event ->
                     // MENU always opens launcher settings — the only entry point
                     // when the user hides the status bar.

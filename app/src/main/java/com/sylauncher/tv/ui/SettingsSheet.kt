@@ -759,7 +759,8 @@ private fun SectionAppsDialog(
                         val inSection = cat.id in AppRepository.sectionsOf(app, config)
                         Surface(
                             onClick = { onToggle(app) },
-                            modifier = if (i == 0) Modifier.focusRequester(f) else Modifier,
+                            modifier = (if (i == 0) Modifier.focusRequester(f) else Modifier)
+                                .touchClick(onClick = { onToggle(app) }),
                             shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
                             colors = ClickableSurfaceDefaults.colors(
                                 containerColor = Color.White.copy(alpha = 0.06f),
@@ -807,7 +808,7 @@ private fun SectionAppsDialog(
                         }
                     }
                 }
-                Button(onClick = onDismiss, modifier = Modifier.padding(top = 12.dp)) {
+                TButton(onClick = onDismiss, modifier = Modifier.padding(top = 12.dp)) {
                     Text(stringResource(R.string.done))
                 }
             }
@@ -1250,8 +1251,8 @@ private fun RenameDialog(
                     )
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Button(onClick = { if (name.isNotBlank()) onSave(name.trim()) }) { Text(stringResource(R.string.save)) }
-                    Button(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+                    TButton(onClick = { if (name.isNotBlank()) onSave(name.trim()) }) { Text(stringResource(R.string.save)) }
+                    TButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
                 }
             }
         }
@@ -1483,6 +1484,7 @@ internal fun SettingsItem(
         onClick = onClick,
         modifier = modifier
             .onFocusChanged { focused = it.isFocused || it.hasFocus }
+            .touchClick(enabled = enabled, onClick = onClick)
             .padding(horizontal = 8.dp)
             .background(
                 if (focused) Color(0xFFF1F2F4) else Color.Transparent,
@@ -1507,6 +1509,7 @@ private fun SmallIconButton(
 ) {
     Surface(
         onClick = onClick,
+        modifier = Modifier.touchClick(onClick = onClick),
         shape = ClickableSurfaceDefaults.shape(CircleShape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = Color.White.copy(alpha = 0.08f),

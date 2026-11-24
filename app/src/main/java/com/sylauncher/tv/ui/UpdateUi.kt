@@ -61,11 +61,11 @@ fun UpdatePromptDialog(onChoose: (Int) -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 val f = initialFocus()
-                Button(
+                TButton(
                     onClick = { onChoose(Updates.MODE_NOTIFY) },
                     modifier = Modifier.focusRequester(f),
                 ) { Text(stringResource(R.string.update_prompt_yes)) }
-                Button(onClick = { onChoose(Updates.MODE_MANUAL) }) {
+                TButton(onClick = { onChoose(Updates.MODE_MANUAL) }) {
                     Text(stringResource(R.string.update_prompt_no))
                 }
             }

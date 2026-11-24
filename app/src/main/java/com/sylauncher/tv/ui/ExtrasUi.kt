@@ -46,6 +46,7 @@ import java.util.Locale
 fun InfoChip(text: String, onClick: () -> Unit) {
     Surface(
         onClick = onClick,
+        modifier = Modifier.touchClick(onClick = onClick),
         shape = ClickableSurfaceDefaults.shape(CircleShape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = Color.Transparent,
@@ -122,7 +123,7 @@ fun PrayerDialog(config: LauncherConfig, now: Long, locale: Locale, onDismiss: (
             }
         }
         val f = initialFocus()
-        Button(onClick = onDismiss, modifier = Modifier.focusRequester(f)) { Text(stringResource(R.string.close)) }
+        TButton(onClick = onDismiss, modifier = Modifier.focusRequester(f)) { Text(stringResource(R.string.close)) }
     }
 }
 
@@ -156,7 +157,7 @@ fun WeatherDialog(config: LauncherConfig, weather: WeatherData?, locale: Locale,
             }
         }
         val fr = initialFocus()
-        Button(onClick = onDismiss, modifier = Modifier.focusRequester(fr)) { Text(stringResource(R.string.close)) }
+        TButton(onClick = onDismiss, modifier = Modifier.focusRequester(fr)) { Text(stringResource(R.string.close)) }
     }
 }
 
@@ -198,7 +199,7 @@ fun AdhanOverlay(prayerKey: String, onStop: () -> Unit) {
                 )
                 Text(stringResource(R.string.adhan_notif_text), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 val f = initialFocus()
-                Button(onClick = onStop, modifier = Modifier.focusRequester(f)) {
+                TButton(onClick = onStop, modifier = Modifier.focusRequester(f)) {
                     Text(stringResource(R.string.adhan_stop))
                 }
             }

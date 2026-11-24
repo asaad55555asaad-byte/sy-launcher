@@ -129,6 +129,7 @@ private fun StatusIcon(
 ) {
     Surface(
         onClick = onClick,
+        modifier = Modifier.touchClick(onClick = onClick),
         shape = ClickableSurfaceDefaults.shape(CircleShape),
         colors = ClickableSurfaceDefaults.colors(
             containerColor = Color.Transparent,
