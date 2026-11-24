@@ -76,14 +76,12 @@ jobs:
         run: |
           VER=$(grep -m1 'versionName' app/build.gradle.kts | sed 's/.*"\(.*\)".*/\1/')
           cp "$APK_PATH" "SyLauncher-v${VER}.apk"
-          if [ -n "$RELEASES_TOKEN" ]; then
-            export GH_TOKEN="$RELEASES_TOKEN"
-            REPO="$PUBLIC_REPO"
-          else
-            echo "RELEASES_TOKEN is not set: publishing to this repository instead"
-            export GH_TOKEN="${{ github.token }}"
-            REPO="${{ github.repository }}"
+          if [ -z "$RELEASES_TOKEN" ]; then
+            echo "::error::The secret RELEASES_TOKEN is missing in THIS repository (Settings > Secrets and variables > Actions). Nothing was published."
+            exit 1
           fi
+          export GH_TOKEN="$RELEASES_TOKEN"
+          REPO="$PUBLIC_REPO"
           gh release delete "v${VER}" --repo "$REPO" --yes --cleanup-tag 2>/dev/null || true
           gh release create "v${VER}" "SyLauncher-v${VER}.apk" --repo "$REPO" --title "Sy Launcher v${VER}" \
             --notes "Sy Launcher ${VER}"
