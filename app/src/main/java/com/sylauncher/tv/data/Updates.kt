@@ -115,7 +115,8 @@ object Updates {
 
     /** Downloads the release APK (only from this project's GitHub releases). Progress is reported as 0..100. */
     suspend fun downloadApk(context: Context, url: String, onProgress: (Int) -> Unit): File = withContext(Dispatchers.IO) {
-        require(url.startsWith("https://github.com/$REPO/")) { "unexpected address" }
+        // GitHub writes the repository name exactly as created (for example "sy-Launcher-releases"), so compare ignoring case
+        require(url.startsWith("https://github.com/$REPO/", ignoreCase = true)) { "unexpected address" }
         val dir = File(context.cacheDir, "update").apply { mkdirs() }
         dir.listFiles()?.forEach { it.delete() }
         val f = File(dir, "SyLauncher-update.apk")
